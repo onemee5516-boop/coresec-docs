@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing is not writing: six security headers on the top 1,000 sites</title>
+<meta name="description" content="Summary of the CoreSec.io measurement of six security headers across the top 1,000 domains: sites copy a value almost perfectly and write a policy badly.">
+<link rel="canonical" href="https://coresec.io/data/header-decisions-top-1000-2026">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1.2rem;color:#111}
+h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid #ddd;padding:.4rem .5rem;text-align:left}
+a{color:#0b5cad}.muted{color:#555;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Choosing is not writing</h1>
+<p>This is a summary page. The full study, the method and the per-domain CSV are published at <a href="https://coresec.io/data/header-decisions-top-1000-2026">coresec.io/data/header-decisions-top-1000-2026</a>, and that page is the canonical source for these numbers.</p>
+
+<h2>The finding</h2>
+<p>A header that hands you the value gets copied correctly almost every time. A header that asks you to write a policy mostly gets written badly. The difference is the format, not the effort.</p>
+<table>
+<tr><th>Header</th><th>What it asks</th><th>Sent</th><th>Valid</th><th>Valid of sent</th></tr>
+<tr><td>X-Content-Type-Options</td><td>pick the only value</td><td>367</td><td>367</td><td>100%</td></tr>
+<tr><td>X-Frame-Options</td><td>pick one of two</td><td>349</td><td>346</td><td>99.1%</td></tr>
+<tr><td>Strict-Transport-Security</td><td>supply a number</td><td>458</td><td>373</td><td>81.4%</td></tr>
+<tr><td>Referrer-Policy</td><td>pick from a list</td><td>216</td><td>169</td><td>78.2%</td></tr>
+<tr><td>Content-Security-Policy</td><td>write a policy</td><td>332</td><td>125</td><td>37.7%</td></tr>
+</table>
+
+<h2>Population and limits</h2>
+<p>1,000 domains from the Tranco list, measured 10 December 2026. 689 answered with an HTTP status; every share above is a share of those 689 or of the domains that sent that header, and the table says which. One pass, home page only, syntax only: a valid value is not proof of protection.</p>
+<p class="muted">Reuse the numbers with a link to the canonical page and the CSV.</p>
+</body>
+</html>
