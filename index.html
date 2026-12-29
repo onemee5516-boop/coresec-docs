@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreSec.io scanner documentation</title>
+<meta name="description" content="How the CoreSec.io passive website security scanner works: what it checks, what it never does, and how to read the results.">
+<link rel="canonical" href="https://coresec.io/tools">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1.2rem;color:#111}
+h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem}
+code{background:#f3f4f6;padding:.1rem .3rem;border-radius:4px;font-size:.92em}
+a{color:#0b5cad}li{margin:.3rem 0}.muted{color:#555;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>CoreSec.io scanner documentation</h1>
+<p>CoreSec.io runs passive, read-only security checks on a domain and reports what the site already serves to any visitor. This page is a short, self-contained guide to what those checks mean. The scanner itself is at <a href="https://coresec.io/tools/website-security-scanner">coresec.io/tools/website-security-scanner</a>.</p>
+
+<h2>What a scan does</h2>
+<ul>
+<li>One request to the home page, the same request a browser makes, plus the response headers.</li>
+<li>It reads: HTTPS and certificate validity, HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, cookie flags, and whether the response discloses server or framework versions.</li>
+<li>It never authenticates, never crawls deeper than the page you give it, and never writes anything to the target.</li>
+</ul>
+
+<h2>How to read a finding</h2>
+<p>A header that is missing is a fact about the response, not a verdict about the site. A header that is present can still be inert: a Content-Security-Policy that allows <code>unsafe-inline</code> and every origin blocks nothing, and an HSTS <code>max-age</code> of an hour expires before the next visit. The scanner separates "present" from "does what it says" for that reason.</p>
+
+<h2>The measurements behind the checks</h2>
+<p>Each check is calibrated against a published crawl of the top 1,000 domains, so a finding can be compared with what other sites do. Two of those datasets:</p>
+<ul>
+<li><a href="https://coresec.io/data/header-decisions-top-1000-2026">Security headers across the top 1,000 sites</a> — six headers, per-domain values, 10 December 2026.</li>
+<li><a href="https://coresec.io/data/security-headers-csp-study-2026">The CSP that blocks nothing</a> — how 332 policies were classified.</li>
+</ul>
+<p class="muted">Every dataset is published as CSV with the method and the limits on the page that reports it. Reuse is allowed with attribution to CoreSec.io.</p>
+</body>
+</html>
