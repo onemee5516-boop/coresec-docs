@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CSP that blocks nothing: 207 of 332 policies</title>
+<meta name="description" content="Summary of the CoreSec.io CSP measurement: of the top 1,000 sites that send a Content-Security-Policy, 207 send one that would not stop an injected inline script.">
+<link rel="canonical" href="https://coresec.io/data/security-headers-csp-study-2026">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1.2rem;color:#111}
+h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem}
+code{background:#f3f4f6;padding:.1rem .3rem;border-radius:4px;font-size:.92em}
+a{color:#0b5cad}.muted{color:#555;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>The CSP that blocks nothing</h1>
+<p>Summary page. The full study and the per-domain file are at <a href="https://coresec.io/data/security-headers-csp-study-2026">coresec.io/data/security-headers-csp-study-2026</a>, which is the canonical source.</p>
+
+<h2>The number</h2>
+<p>332 of the 689 domains that answered send a Content-Security-Policy. 125 of those restrict scripts in a way that would stop an injected inline script. The other 207 block nothing.</p>
+
+<h2>What makes a policy inert</h2>
+<ul>
+<li><code>script-src</code> that lists <code>'unsafe-inline'</code> without a nonce or hash: inline script runs, which is the case the header exists to stop.</li>
+<li>A policy that only sets <code>frame-ancestors</code> or <code>report-uri</code>: those are real directives, but they are not script control.</li>
+<li>A policy in report-only mode: it observes, it does not block.</li>
+</ul>
+<p>A policy is a decision about what the page needs. Copying a template without removing <code>'unsafe-inline'</code> produces a header that appears in a scan and changes nothing in a browser.</p>
+<p class="muted">Measured 10 December 2026, re-checked 18 December 2026. One pass, home page only.</p>
+</body>
+</html>
